@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+        
+        .mystery-box {
+            background-color: rgba(20, 20, 20, 0.8);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(100, 0, 100, 0.3);
+            border: 1px solid rgba(100, 0, 100, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mystery-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(100, 0, 100, 0.1) 0%, rgba(0, 0, 0, 0) 70%);
+            z-index: -1;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+            text-shadow: 0 0 10px rgba(150, 0, 150, 0.5);
+            letter-spacing: 2px;
+        }
+        
+        .image-container {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(100, 0, 100, 0.7);
+            box-shadow: 0 0 15px rgba(100, 0, 100, 0.5);
+            position: relative;
+            transition: transform 0.5s ease;
+        }
+        
+        .image-container:hover {
+            transform: scale(1.05);
+        }
+        
+        .personal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.9) contrast(1.1);
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeIn 2s forwards;
+            animation-delay: 1s;
+        }
+        
+        .hidden-message {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: rgba(30, 0, 30, 0.5);
+            border-radius: 5px;
+            border-left: 3px solid rgba(150, 0, 150, 0.7);
+            display: none;
+        }
+        
+        .reveal-btn {
+            background: transparent;
+            border: 1px solid rgba(150, 0, 150, 0.7);
+            color: #e0e0e0;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reveal-btn:hover {
+            background-color: rgba(150, 0, 150, 0.2);
+            box-shadow: 0 0 10px rgba(150, 0, 150, 0.5);
+        }
+        
+        .reveal-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .reveal-btn:hover::after {
+            left: 100%;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+        
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(150, 0, 150, 0.3);
+            transform: rotate(45deg);
+            opacity: 0;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: rgba(150, 0, 150, 0.3);
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .image-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .message {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <div class="mystery-box">
+            <h1>Um Mistério Para Você</h1>
+            
+            <div class="image-container">
+                <!-- SUBSTITUA AQUI PELA SUA IMAGEM -->
+                <img src="https://i.postimg.cc/nzjR84qr/Imagem-do-Whats-App-de-2025-10-14-s-16-09-57-47e6dc1e.jpg" alt="Minha Foto" class="personal-image">
+            </div>
+            
+            <p class="message">
+                Eu queria te pôr num potinho… e te levar comigo. meu emoji favorito da vida real. kkk te amo mô
+            </p>
+            
+            <button class="reveal-btn" id="revealBtn">Revelar o Segredo</button>
+            
+            <div class="hidden-message" id="hiddenMessage">
+                <p>Você é meu plano A (e não tenho B).</p>
+                <p>O Google até tenta, mas só você tem todas as minhas respostas.</p>
+                <p>Esta pequena demonstração é apenas um vislumbre do que sinto por você.</p>
+                <p style="margin-top: 15px; font-style: italic;">Com carinho,</p>
+                <p style="font-weight: bold;">[Wesley Souza Simplicio]</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            Feito especialmente para você gata , meu amor❤️
+        </div>
+    </div>
+
+    <script>
+        // Substitua [Seu Nome] pelo seu nome real
+        document.addEventListener('DOMContentLoaded', function() {
+            const revealBtn = document.getElementById('revealBtn');
+            const hiddenMessage = document.getElementById('hiddenMessage');
+            
+            revealBtn.addEventListener('click', function() {
+                hiddenMessage.style.display = 'block';
+                revealBtn.style.display = 'none';
+                
+                // Efeito de digitação para a mensagem oculta
+                const messages = hiddenMessage.querySelectorAll('p');
+                messages.forEach((message, index) => {
+                    message.style.opacity = 0;
+                    setTimeout(() => {
+                        message.style.transition = 'opacity 1.5s';
+                        message.style.opacity = 1;
+                    }, 500 * index);
+                });
+            });
+            
+            // Criar corações flutuantes
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                const size = Math.random() * 20 + 10;
+                heart.style.width = `${size}px`;
+                heart.style.height = `${size}px`;
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animation = `float ${Math.random() * 6 + 5}s linear forwards`;
+                
+                document.getElementById('hearts').appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 6000);
+            }
+            
+            // Gerar corações periodicamente
+            setInterval(createHeart, 300);
+        });
+    </script>
+</body>
+</html>
+// ...existing code...
+<div class="footer">
+    Feito especialmente para você gata , meu amor❤️
+    <br>
+    <a href="https://seunome.github.io/meusite/" target="_blank" style="color:#e0e0e0; text-decoration:underline;">
+    Visite meu site
+</a>
+</div>
+// ...existing code...
